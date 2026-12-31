@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#3B101C" />
+  <meta name="description" content="Uma história feita à mão para celebrar o nosso amor." />
+  <title>Nossa História ❤️</title>
+
+  <!-- Favicon em SVG inline (zero requisições extras) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B1B2B'/%3E%3Cpath d='M32 49 C32 49 14 37.5 14 25 C14 18.8 18.8 14 24.6 14 C28.2 14 30.8 16 32 18.4 C33.2 16 35.8 14 39.4 14 C45.2 14 50 18.8 50 25 C50 37.5 32 49 32 49 Z' fill='%23F5E6D3'/%3E%3C/svg%3E" />
+
+  <!-- Tipografia editorial e manuscrita com fallback elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro-active">
+  <!-- Barra discreta de progresso de leitura -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-fill" id="progressBar"></div>
+  </div>
+
+  <!-- =========================================================
+       1. TELA INICIAL — CARTA FECHADA COM SELO DE CERA
+       ========================================================= -->
+  <section class="intro-overlay" id="introOverlay" aria-label="Cartão de abertura">
+    <div class="ambient-petals" id="introPetals" aria-hidden="true"></div>
+
+    <div class="intro-inner">
+      <p class="intro-to" id="introRemetente">Para o amor da minha vida</p>
+
+      <!-- Envelope interativo em CSS/SVG puro -->
+      <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Abrir envelope do presente">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="letter-preview-line"></span>
+            <span class="letter-preview-line short"></span>
+            <span class="letter-preview-heart" aria-hidden="true">♥</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="24" height="24" fill="none">
+              <path d="M20 31 C20 31 8 23.5 8 15.5 C8 11.4 11.2 8.5 14.8 8.5 C17.3 8.5 19.1 10 20 11.8 C20.9 10 22.7 8.5 25.2 8.5 C28.8 8.5 32 11.4 32 15.5 C32 23.5 20 31 20 31 Z" fill="#F8EBDC"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="intro-title" id="introMensagemPrincipal">
+        Meu amor, preparei uma coisa especial para você.
+      </h1>
+      <p class="intro-subtitle" id="introMensagemSecundaria">
+        Algumas histórias merecem ser contadas mais de uma vez.
+      </p>
+
+      <button type="button" class="btn-primary btn-open-gift" id="btnAbrirPresente">
+        Abrir nosso presente ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- Aviso amigável caso o arquivo seja aberto diretamente sem servidor local -->
+  <div class="local-warning hidden" id="localWarning" role="alert">
+    <strong>Modo servidor local necessário:</strong> Para carregar o arquivo <code>data/historia.json</code> no seu computador, dê um duplo clique em <code>abrir-local.bat</code> (ou rode <code>python -m http.server 8000</code>). No GitHub Pages tudo funciona automaticamente.
+  </div>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL DA HISTÓRIA
+       ========================================================= -->
+  <main class="story-main" id="storyMain" aria-hidden="true">
+
+    <!-- Capa do Álbum -->
+    <header class="album-hero" id="topo">
+      <div class="ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-heart">♥</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="hero-kicker">Nosso Álbum Eterno</p>
+      <h1 class="hero-names" id="casalNomes">Israel &amp; Meu Amor</h1>
+      <p class="hero-subtitle" id="casalSubtitulo">
+        Um pequeno álbum eterno feito à mão para lembrar de tudo o que somos.
+      </p>
+      <a href="#sec-historia" class="scroll-cue" aria-label="Rolar para nossa história">
+        <span>Deslize para ler</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- =======================================================
+         2. NOSSA HISTÓRIA — LINHA DO TEMPO EM CAPÍTULOS
+         ======================================================= -->
+    <section class="section section-timeline" id="sec-historia">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" id="historiaEtiqueta">Capítulo por capítulo</span>
+        <h2 class="section-title" id="historiaTitulo">Nossa História</h2>
+        <p class="section-desc" id="historiaSubtitulo">
+          Deslize devagar — cada página guarda um pedaço do caminho que nos trouxe até aqui.
+        </p>
+      </div>
+
+      <div class="timeline" id="timelineContainer">
+        <!-- Capítulos inseridos dinamicamente via data/historia.json -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. NOSSO TEMPO JUNTOS — CONTADOR EM TEMPO REAL
+         ======================================================= -->
+    <section class="section section-counter" id="sec-contador">
+      <div class="counter-card reveal">
+        <div class="counter-card-border" aria-hidden="true"></div>
+        <span class="section-eyebrow light" id="contadorEtiqueta">Cada segundo conta</span>
+        <h2 class="section-title light" id="contadorTitulo">Nosso tempo juntos</h2>
+        <p class="counter-since" id="contadorLegendaData">Desde o dia em que tudo começou</p>
+
+        <div class="counter-grid" aria-live="off" aria-label="Tempo juntos em tempo real">
+          <div class="counter-unit">
+            <span class="counter-value" id="cntAnos">00</span>
+            <span class="counter-label">Anos</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-value" id="cntMeses">00</span>
+            <span class="counter-label">Meses</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-value" id="cntDias">00</span>
+            <span class="counter-label">Dias</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-value" id="cntHoras">00</span>
+            <span class="counter-label">Horas</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-value" id="cntMinutos">00</span>
+            <span class="counter-label">Minutos</span>
+          </div>
+          <div class="counter-unit">
+            <span class="counter-value pulse-sec" id="cntSegundos">00</span>
+            <span class="counter-label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="counter-quote" id="contadorFrase">
+          E cada instante ao seu lado continua sendo o meu lugar favorito no tempo.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. NOSSAS MEMÓRIAS — GALERIA POLAROID COM VERSO
+         ======================================================= -->
+    <section class="section section-polaroids" id="sec-memorias">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" id="memoriasEtiqueta">Álbum interativo</span>
+        <h2 class="section-title" id="memoriasTitulo">Nossas memórias</h2>
+        <p class="section-desc" id="memoriasSubtitulo">
+          Toque em qualquer fotografia para virá-la e ler o que escrevi no verso.
+        </p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid">
+        <!-- Polaroids inseridas dinamicamente via data/historia.json -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. MOTIVOS PELOS QUAIS EU TE AMO — POTINHO VIRTUAL
+         ======================================================= -->
+    <section class="section section-jar" id="sec-potinho">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" id="potinhoEtiqueta">Um pequeno gesto de cada vez</span>
+        <h2 class="section-title" id="potinhoTitulo">Motivos pelos quais eu te amo</h2>
+        <p class="section-desc" id="potinhoSubtitulo">
+          Toque no potinho para tirar um bilhete novo sempre que quiser lembrar do quanto você é especial.
+        </p>
+      </div>
+
+      <div class="jar-experience reveal">
+        <button type="button" class="jar-button" id="jarButton" aria-label="Tocar no potinho para tirar um bilhete">
+          <!-- Ilustração artesanal em SVG do Potinho de Vidro com bilhetes -->
+          <svg class="jar-svg" viewBox="0 0 220 265" width="210" height="252" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="jarGlass" x1="25" y1="60" x2="195" y2="245" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                <stop offset="48%" stop-color="#FAF2E8" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#E7C8C9" stop-opacity="0.52"/>
+              </linearGradient>
+              <linearGradient id="corkGrad" x1="72" y1="14" x2="148" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C99B6C"/>
+                <stop offset="50%" stop-color="#B07D4F"/>
+                <stop offset="100%" stop-color="#8C5E37"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sombra suave na mesa -->
+            <ellipse cx="110" cy="252" rx="74" ry="9" fill="#5B1B2B" opacity="0.14"/>
+
+            <!-- Rolha de cortiça -->
+            <path d="M76 20 C76 15 80 12 85 12 H135 C140 12 144 15 144 20 L140 48 H80 L76 20 Z" fill="url(#corkGrad)" stroke="#754B29" stroke-width="1.5"/>
+            <line x1="86" y1="22" x2="94" y2="22" stroke="#E2C099" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+            <line x1="120" y1="30" x2="130" y2="30" stroke="#754B29" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+
+            <!-- Pescoço do vidro -->
+            <rect x="68" y="45" width="84" height="16" rx="7" fill="#FFFDF9" fill-opacity="0.78" stroke="#A67A7F" stroke-width="1.8"/>
+
+            <!-- Corpo do potinho -->
+            <path d="M72 61 C50 68 38 86 38 112 V214 C38 234 54 246 76 246 H144 C166 246 182 234 182 214 V112 C182 86 170 68 148 61 Z" fill="url(#jarGlass)" stroke="#9C6F75" stroke-width="2"/>
+
+            <!-- Bilhetes dobrados dentro do potinho -->
+            <g class="jar-notes-inside">
+              <rect x="52" y="182" width="44" height="22" rx="4" transform="rotate(-12 74 193)" fill="#F9EFE2" stroke="#C88A8E" stroke-width="1.2"/>
+              <rect x="92" y="196" width="46" height="22" rx="4" transform="rotate(8 115 207)" fill="#F2D7D8" stroke="#B56B72" stroke-width="1.2"/>
+              <rect x="128" y="178" width="42" height="22" rx="4" transform="rotate(-16 149 189)" fill="#FFF8EE" stroke="#C49A6C" stroke-width="1.2"/>
+              <rect x="58" y="206" width="44" height="22" rx="4" transform="rotate(14 80 217)" fill="#EED2D4" stroke="#A35D65" stroke-width="1.2"/>
+              <rect x="122" y="208" width="45" height="22" rx="4" transform="rotate(-7 144 219)" fill="#F8ECE0" stroke="#C49A6C" stroke-width="1.2"/>
+              <rect x="76" y="160" width="44" height="21" rx="4" transform="rotate(11 98 170)" fill="#FFFBF5" stroke="#C88A8E" stroke-width="1.2"/>
+              <rect x="114" y="152" width="44" height="21" rx="4" transform="rotate(-14 136 162)" fill="#F4DCDE" stroke="#B56B72" stroke-width="1.2"/>
+              <rect x="54" y="148" width="40" height="20" rx="4" transform="rotate(-22 74 158)" fill="#FAF0E1" stroke="#C49A6C" stroke-width="1.2"/>
+              <rect x="88" y="132" width="42" height="20" rx="4" transform="rotate(5 109 142)" fill="#F7E3E4" stroke="#B56B72" stroke-width="1.2"/>
+              <rect x="122" y="128" width="38" height="19" rx="4" transform="rotate(19 141 137)" fill="#FFF9F0" stroke="#C88A8E" stroke-width="1.2"/>
+            </g>
+
+            <!-- Reflexo de vidro -->
+            <path d="M54 96 C52 126 52 178 54 212" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.58"/>
+            <path d="M64 102 C63 118 63 134 64 146" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+
+            <!-- Cordão e etiqueta de coração no gargalo -->
+            <path d="M66 64 Q110 73 154 64" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M67 69 Q110 78 153 69" stroke="#A67A4B" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="110" y1="73" x2="110" y2="96" stroke="#B07D4F" stroke-width="1.8"/>
+            <g transform="translate(110, 108)">
+              <rect x="-24" y="-13" width="48" height="28" rx="6" fill="#631D30" stroke="#D7B377" stroke-width="1.4"/>
+              <path d="M0 7 C0 7 -9 1.6 -9 -3.2 C-9 -6 -6.8 -8 -4.2 -8 C-2.2 -8 -0.8 -6.8 0 -5.4 C0.8 -6.8 2.2 -8 4.2 -8 C6.8 -8 9 -6 9 -3.2 C9 1.6 0 7 0 7 Z" fill="#FBF3E8"/>
+            </g>
+          </svg>
+          <span class="jar-tap-hint">Toque no potinho</span>
+        </button>
+
+        <!-- Área do bilhete revelado -->
+        <div class="note-stage" id="noteStage" aria-live="polite">
+          <div class="note-paper hidden" id="notePaper">
+            <span class="note-pin" aria-hidden="true">♥</span>
+            <p class="note-counter" id="noteCounter">Bilhete 1 de 15</p>
+            <p class="note-text" id="noteText"></p>
+          </div>
+          <p class="note-placeholder" id="notePlaceholder">
+            Clique no potinho ou no botão abaixo para abrir o primeiro bilhete.
+          </p>
+        </div>
+
+        <div class="jar-actions">
+          <button type="button" class="btn-primary" id="btnTirarBilhete">
+            Tirar um bilhete ❤️
+          </button>
+          <button type="button" class="btn-ghost hidden" id="btnVerAbertos">
+            Ver bilhetes já abertos (<span id="abertosCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Gaveta opcional de bilhetes já lidos -->
+        <div class="opened-notes-drawer hidden" id="openedNotesDrawer">
+          <h3 class="drawer-title">Bilhetes que você já abriu</h3>
+          <ul class="opened-notes-list" id="openedNotesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. SURPRESA FINAL — CARTA PERSONALIZADA & FOTO ESPECIAL
+         ======================================================= -->
+    <section class="section section-final" id="sec-surpresa">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" id="surpresaEtiqueta">Guardei para o final</span>
+        <h2 class="section-title" id="surpresaTitulo">Uma carta para você</h2>
+        <p class="section-desc" id="surpresaSubtitulo">
+          Antes de fechar esta página, abra o último envelope que deixei aqui.
+        </p>
+      </div>
+
+      <!-- Estado fechado da carta final -->
+      <div class="final-sealed reveal" id="finalSealed">
+        <div class="final-seal-medallion" aria-hidden="true">♥</div>
+        <p class="final-sealed-hint">Selada com todo o meu amor</p>
+        <button type="button" class="btn-primary" id="btnAbrirCartaFinal">
+          Abrir minha carta ❤️
+        </button>
+      </div>
+
+      <!-- Estado aberto da carta final + foto especial -->
+      <article class="final-letter-wrapper hidden" id="finalLetterWrapper" aria-label="Carta de amor final">
+        <div class="final-letter-paper">
+          <div class="letter-ornament-top" aria-hidden="true">❦</div>
+          <p class="letter-date" id="cartaData"></p>
+          <p class="letter-salutation" id="cartaSaudacao"></p>
+          <div class="letter-body" id="cartaParagrafos"></div>
+          <div class="letter-closing">
+            <p class="letter-farewell" id="cartaDespedida"></p>
+            <p class="letter-signature" id="cartaAssinatura"></p>
+          </div>
+        </div>
+
+        <figure class="final-photo-frame">
+          <div class="final-photo-mat">
+            <img id="cartaFoto" src="assets/fotos/foto-final.svg" alt="Nossa foto especial" loading="lazy" />
+          </div>
+          <figcaption class="final-photo-caption" id="cartaLegendaFoto"></figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="story-footer">
+      <div class="ornament small" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-heart">♥</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="footer-text" id="rodapeTexto">Feito à mão com todo o meu amor • Para sempre nós</p>
+      <a href="#topo" class="btn-back-top">Voltar ao início ↑</a>
+    </footer>
+  </main>
+
+  <!-- Player flutuante de música local (aparece automaticamente quando há MP3 em assets/musica/) -->
+  <div class="music-player hidden" id="musicPlayer">
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Tocar ou pausar música">
+      <span class="music-disc" id="musicDisc" aria-hidden="true">♫</span>
+      <span class="music-info">
+        <span class="music-title" id="musicTitle">Nossa Música</span>
+        <span class="music-status" id="musicStatus">Toque para ouvir</span>
+      </span>
+    </button>
+    <audio id="bgAudio" loop preload="metadata"></audio>
+  </div>
+
+  <!-- Container para chuva suave de corações -->
+  <div class="hearts-burst-layer" id="heartsBurstLayer" aria-hidden="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

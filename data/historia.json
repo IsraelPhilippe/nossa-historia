@@ -1,0 +1,193 @@
+{
+  "casal": {
+    "tituloPagina": "Nossa História ❤️",
+    "nomes": "Israel & Meu Amor",
+    "subtituloCapa": "Um pequeno álbum eterno feito à mão para lembrar de tudo o que somos."
+  },
+  "musica": {
+    "arquivo": "assets/musica/nossa-musica.mp3",
+    "titulo": "Nossa Música",
+    "artista": "Trilha da Nossa História",
+    "volume": 0.45
+  },
+  "telaInicial": {
+    "remetente": "Para o amor da minha vida",
+    "mensagemPrincipal": "Meu amor, preparei uma coisa especial para você.",
+    "mensagemSecundaria": "Algumas histórias merecem ser contadas mais de uma vez.",
+    "textoBotao": "Abrir nosso presente ❤️"
+  },
+  "historia": {
+    "etiqueta": "Capítulo por capítulo",
+    "titulo": "Nossa História",
+    "subtitulo": "Deslize devagar — cada página guarda um pedaço do caminho que nos trouxe até aqui.",
+    "capitulos": [
+      {
+        "numero": "Capítulo I",
+        "data": "O começo de tudo",
+        "titulo": "Como nos conhecemos",
+        "texto": "Naquele dia eu ainda não sabia, mas o meu mundo estava prestes a ganhar um novo sentido. Bastou o nosso primeiro olhar para algo dentro de mim reconhecer que você não seria apenas uma passagem, mas o meu lar.",
+        "foto": "assets/fotos/cap-01.svg",
+        "legendaFoto": "Onde nossos caminhos se cruzaram"
+      },
+      {
+        "numero": "Capítulo II",
+        "data": "Um dia inesquecível",
+        "titulo": "Nosso primeiro encontro",
+        "texto": "As horas passaram depressa demais, a conversa fluiu sem esforço e o seu sorriso fez o frio na barriga virar a certeza mais leve que eu já senti. Saí dali sabendo que queria viver todos os próximos encontros ao seu lado.",
+        "foto": "assets/fotos/cap-02.svg",
+        "legendaFoto": "O dia em que o tempo correu rápido demais"
+      },
+      {
+        "numero": "Capítulo III",
+        "data": "Instante suspenso no tempo",
+        "titulo": "Nosso primeiro beijo",
+        "texto": "Como se o resto do mundo tivesse baixado o volume por alguns segundos. Aquele primeiro beijo selou, sem precisar de palavras, tudo o que o meu coração já estava tentando te dizer.",
+        "foto": "assets/fotos/cap-03.svg",
+        "legendaFoto": "O segundo em que tudo fez sentido"
+      },
+      {
+        "numero": "Capítulo IV",
+        "data": "A escolha mais bonita",
+        "titulo": "Nosso namoro",
+        "texto": "Entre risadas, descobertas, planos no meio da noite e abraços que curavam qualquer cansaço, fomos aprendendo o quanto a vida fica mais leve, mais bonita e mais inteira quando caminhamos de mãos dadas.",
+        "foto": "assets/fotos/cap-04.svg",
+        "legendaFoto": "Quando “eu” e “você” viraram “nós”"
+      },
+      {
+        "numero": "Capítulo V",
+        "data": "O nosso “sim”",
+        "titulo": "Nosso casamento",
+        "texto": "Olhar nos seus olhos e prometer construir uma vida inteira ao seu lado foi a decisão mais fácil e mais feliz da minha vida. Ali começou o capítulo mais bonito de todos: ser a sua família.",
+        "foto": "assets/fotos/cap-05.svg",
+        "legendaFoto": "Para sempre começou aqui"
+      },
+      {
+        "numero": "Capítulo VI",
+        "data": "Pelo mundo e pela rotina",
+        "titulo": "Nossas aventuras",
+        "texto": "Cada viagem, cada estrada, cada imprevisto que virou história para rir depois. Com você, até o caminho mais simples vira memória que eu quero guardar para o resto da vida.",
+        "foto": "assets/fotos/cap-06.svg",
+        "legendaFoto": "Qualquer destino é perfeito com você"
+      },
+      {
+        "numero": "Capítulo VII",
+        "data": "O nosso presente",
+        "titulo": "Nossa vida hoje",
+        "texto": "Amo o café da manhã, as conversas no fim do dia, o jeito como você transforma nossa casa em abrigo e o privilégio silencioso de acordar todos os dias sabendo que tenho você ao meu lado.",
+        "foto": "assets/fotos/cap-07.svg",
+        "legendaFoto": "O melhor lugar do mundo é o nosso agora"
+      },
+      {
+        "numero": "Capítulo VIII",
+        "data": "Para todos os amanhãs",
+        "titulo": "O que ainda quero viver com você",
+        "texto": "Quero envelhecer segurando a sua mão, colecionar mil novos carimbos, celebrar cada conquista sua, te ver sorrir nos dias comuns e continuar me apaixonando por você em todas as versões que ainda vamos ser.",
+        "foto": "assets/fotos/cap-08.svg",
+        "legendaFoto": "As páginas mais bonitas ainda estão sendo escritas"
+      }
+    ]
+  },
+  "contador": {
+    "etiqueta": "Cada segundo conta",
+    "titulo": "Nosso tempo juntos",
+    "dataInicio": "2023-04-18T20:00:00",
+    "legendaData": "Desde 18 de abril de 2023",
+    "frase": "E cada instante ao seu lado continua sendo o meu lugar favorito no tempo."
+  },
+  "memorias": {
+    "etiqueta": "Álbum interativo",
+    "titulo": "Nossas memórias",
+    "subtitulo": "Toque em qualquer fotografia para virá-la e ler o que escrevi no verso.",
+    "polaroids": [
+      {
+        "foto": "assets/fotos/polaroid-01.svg",
+        "legendaFrente": "Aquele sorriso que muda o meu dia",
+        "dataVerso": "Memória #01",
+        "localVerso": "Guardada no coração",
+        "mensagemVerso": "Eu poderia olhar para esse sorriso por mil vidas e ainda assim me apaixonaria de novo em todas elas."
+      },
+      {
+        "foto": "assets/fotos/polaroid-02.svg",
+        "legendaFrente": "Um dia só nosso",
+        "dataVerso": "Memória #02",
+        "localVerso": "Nosso cantinho",
+        "mensagemVerso": "Não importa onde estamos: quando a gente está junto, o tempo desacelera e tudo fica em paz."
+      },
+      {
+        "foto": "assets/fotos/polaroid-03.svg",
+        "legendaFrente": "Pôr do sol ao seu lado",
+        "dataVerso": "Memória #03",
+        "localVerso": "Fim de tarde perfeito",
+        "mensagemVerso": "As cores do céu estavam lindas nesse dia, mas nada brilhava mais do que a sorte de ter você comigo."
+      },
+      {
+        "foto": "assets/fotos/polaroid-04.svg",
+        "legendaFrente": "Risadas sem fim",
+        "dataVerso": "Memória #04",
+        "localVerso": "Nosso melhor som",
+        "mensagemVerso": "A sua risada é oficialmente a trilha sonora favorita da minha vida inteira."
+      },
+      {
+        "foto": "assets/fotos/polaroid-05.svg",
+        "legendaFrente": "Nosso abraço favorito",
+        "dataVerso": "Memória #05",
+        "localVerso": "Onde o mundo silencia",
+        "mensagemVerso": "No seu abraço cabe todo o descanso, toda a coragem e todo o amor que eu preciso."
+      },
+      {
+        "foto": "assets/fotos/polaroid-06.svg",
+        "legendaFrente": "Para lembrar para sempre",
+        "dataVerso": "Memória #06",
+        "localVerso": "Nós dois",
+        "mensagemVerso": "Obrigado por ser minha parceira, minha melhor amiga e o grande amor da minha história."
+      }
+    ]
+  },
+  "potinho": {
+    "etiqueta": "Um pequeno gesto de cada vez",
+    "titulo": "Motivos pelos quais eu te amo",
+    "subtitulo": "Toque no potinho para tirar um bilhete novo sempre que quiser lembrar do quanto você é especial.",
+    "textoBotao": "Tirar um bilhete ❤️",
+    "bilhetes": [
+      "Amo o jeito como o seu sorriso ilumina qualquer ambiente antes mesmo de você dizer uma palavra.",
+      "Amo a paz que eu sinto só de estar no mesmo cômodo que você, mesmo em silêncio.",
+      "Amo como você se importa com os pequenos detalhes e faz tudo ao seu redor ficar mais bonito.",
+      "Amo a sua força, a sua coragem e a mulher incrível que você é todos os dias.",
+      "Amo o som da sua risada — especialmente quando a gente ri de alguma bobeira só nossa.",
+      "Amo o jeito como você segura a minha mão e faz qualquer caminho parecer mais seguro.",
+      "Amo poder ser completamente eu mesmo ao seu lado, sem máscaras e sem medo.",
+      "Amo os nossos planos para o futuro e a certeza de que quero construir todos eles com você.",
+      "Amo como o seu abraço resolve em segundos o cansaço de um dia inteiro.",
+      "Amo a maneira carinhosa como você olha para o mundo e cuida de quem ama.",
+      "Amo cada conversa longa que a gente tem, perdendo totalmente a noção da hora.",
+      "Amo acordar e lembrar que entre todas as pessoas do mundo, foi você quem eu escolhi — e você me escolheu de volta.",
+      "Amo o brilho nos seus olhos quando você fala sobre algo que te faz feliz.",
+      "Amo ser a sua dupla na rotina, nas viagens, nos sonhos e nos dias difíceis.",
+      "Amo você simplesmente por ser exatamente quem você é — o maior presente da minha vida."
+    ]
+  },
+  "surpresaFinal": {
+    "etiqueta": "Guardei para o final",
+    "titulo": "Uma carta para você",
+    "subtitulo": "Antes de fechar esta página, abra o último envelope que deixei aqui.",
+    "textoBotaoAbrir": "Abrir minha carta ❤️",
+    "dataCarta": "Para sempre, em todos os nossos dias",
+    "saudacao": "Meu amor,",
+    "paragrafos": [
+      "Se você chegou até aqui, quero que saiba que cada detalhe desta página foi pensado com você no meu coração — tentando colocar em palavras, fotos e pequenos gestos algo que, na verdade, é grande demais para caber em qualquer tela.",
+      "Obrigado por dividir a vida comigo, por transformar dias comuns em memórias inesquecíveis e por ser o meu ponto de paz em meio a qualquer correria. Amar você não é apenas o que eu sinto; é a melhor escolha que eu renovo todos os dias.",
+      "Que quando o tempo passar e a gente voltar para ler esta história de novo, haja ainda mais capítulos, mais fotografias, mais sonhos realizados e o mesmo amor inteiro que existe hoje entre nós.",
+      "Eu te amo — ontem, hoje e por todo o sempre."
+    ],
+    "despedida": "Com todo o meu amor,",
+    "assinatura": "Seu marido ❤️",
+    "foto": "assets/fotos/foto-final.svg",
+    "legendaFoto": "O meu para sempre tem o seu nome.",
+    "rodape": "Feito à mão com todo o meu amor • Para sempre nós"
+  },
+  "cartaoBuque": {
+    "frasePrincipal": "Algumas flores duram dias. O que sinto por você merece durar para sempre.",
+    "fraseInstrucao": "Aponte a câmera do seu celular e descubra. ❤️",
+    "assinaturaCurta": "Com amor, para sempre nós"
+  }
+}
