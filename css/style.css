@@ -706,6 +706,10 @@ button {
   transition: transform 0.45s var(--ease-romantic);
 }
 
+.chapter-photo-wrap.is-portrait {
+  max-width: 320px;
+}
+
 .chapter-card:nth-child(even) .chapter-photo-wrap {
   transform: rotate(0.8deg);
 }
@@ -730,9 +734,9 @@ button {
 
 .chapter-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 25%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
   border-radius: 2px;
   background: var(--cream-warm);
 }
@@ -836,11 +840,16 @@ button {
 
 .polaroid-card {
   width: 100%;
-  max-width: 316px;
-  height: 382px;
+  max-width: 332px;
+  height: 368px;
   perspective: 1100px;
   cursor: pointer;
   outline: none;
+}
+
+.polaroid-card.is-portrait {
+  max-width: 292px;
+  height: 488px;
 }
 
 .polaroid-inner {
@@ -1247,6 +1256,12 @@ button {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-deep);
   text-align: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.final-photo-frame.is-portrait {
+  max-width: 360px;
 }
 
 .final-photo-mat {
@@ -1259,9 +1274,9 @@ button {
 
 .final-photo-mat img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 25%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
   border-radius: 2px;
 }
 

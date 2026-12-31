@@ -36,6 +36,17 @@
     return String(Math.max(0, Math.floor(num))).padStart(2, '0');
   }
 
+  function syncPhotoOrientation(imgEl, containerEl) {
+    if (!imgEl || !containerEl) return;
+    const apply = () => {
+      if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+        containerEl.classList.toggle('is-portrait', imgEl.naturalHeight > imgEl.naturalWidth * 1.05);
+      }
+    };
+    imgEl.addEventListener('load', apply);
+    if (imgEl.complete) apply();
+  }
+
   function shuffle(array) {
     const copy = array.slice();
     for (let i = copy.length - 1; i > 0; i--) {
@@ -401,6 +412,7 @@
         frameInner.appendChild(img);
         const slotId = `cap-${pad2(index + 1)}`;
         attachUploadButton(frameInner, img, slotId, cap.foto);
+        syncPhotoOrientation(img, figure);
         figure.appendChild(frameInner);
 
         if (cap.legendaFoto) {
@@ -535,6 +547,7 @@
       img.decoding = 'async';
       imgBox.appendChild(img);
       attachUploadButton(imgBox, img, `polaroid-${pad2(index + 1)}`, item.foto);
+      syncPhotoOrientation(img, card);
 
       const captionArea = document.createElement('div');
       captionArea.className = 'polaroid-caption-area';
@@ -706,6 +719,7 @@
       fotoEl.src = surpresa.foto;
       fotoEl.alt = surpresa.legendaFoto || 'Nossa fotografia especial';
       attachUploadButton(fotoEl.parentElement, fotoEl, 'foto-final', surpresa.foto);
+      syncPhotoOrientation(fotoEl, fotoEl.closest('.final-photo-frame'));
     }
 
     const sealedBox = $('finalSealed');
