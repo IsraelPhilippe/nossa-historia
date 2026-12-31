@@ -732,6 +732,7 @@ button {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 25%;
   border-radius: 2px;
   background: var(--cream-warm);
 }
@@ -874,6 +875,7 @@ button {
 }
 
 .polaroid-front .polaroid-img-box {
+  position: relative;
   width: 100%;
   flex: 1;
   overflow: hidden;
@@ -885,6 +887,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
 }
 
 .polaroid-caption-area {
@@ -1247,6 +1250,7 @@ button {
 }
 
 .final-photo-mat {
+  position: relative;
   padding: 10px;
   background: #FAF3E8;
   border: 1px solid var(--gold);
@@ -1257,6 +1261,7 @@ button {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 25%;
   border-radius: 2px;
 }
 
@@ -1385,6 +1390,92 @@ button {
     transform: translateY(-88vh) scale(1.2) rotate(32deg);
     opacity: 0;
   }
+}
+
+/* ==========================================================================
+   MODO UPLOAD LOCAL DE FOTOS (removível após carregar todas as imagens)
+   ========================================================================== */
+.photo-frame-inner {
+  position: relative;
+}
+
+.photo-upload-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(59, 16, 28, 0.9);
+  color: #FFF9F2;
+  border: 1px solid rgba(226, 195, 156, 0.65);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px rgba(34, 7, 15, 0.36);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.photo-upload-btn:hover {
+  background: var(--wine);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.photo-upload-btn.uploaded {
+  background: rgba(46, 12, 22, 0.74);
+  font-size: 0.74rem;
+  padding: 6px 11px;
+}
+
+.photo-upload-btn.loading {
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.upload-status-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(59, 16, 28, 0.92);
+  color: #FFF8F0;
+  border: 1px solid rgba(226, 195, 156, 0.45);
+  font-size: 0.78rem;
+  box-shadow: 0 10px 26px rgba(46, 12, 22, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+.upload-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  z-index: 210;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--wine-dark);
+  color: #FFFBF5;
+  border: 1px solid var(--gold);
+  font-size: 0.84rem;
+  box-shadow: 0 14px 32px rgba(34, 7, 15, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s var(--ease-romantic);
+}
+
+.upload-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ==========================================================================

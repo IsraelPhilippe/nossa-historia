@@ -15,7 +15,9 @@
     jarDeck: [],
     jarTotal: 0,
     jarOpened: [],
-    counterTimer: null
+    counterTimer: null,
+    localUploadEnabled: false,
+    uploadSlots: new Map()
   };
 
   /* ------------------------------------------------------------------------
@@ -185,6 +187,169 @@
   }
 
   /* ------------------------------------------------------------------------
+     MODO UPLOAD LOCAL DE FOTOS (otimiza em WebP e salva em assets/fotos/)
+     ------------------------------------------------------------------------ */
+  let sharedFileInput = null;
+  let activeUploadTarget = null;
+  let uploadToastEl = null;
+  let uploadPillEl = null;
+  let toastTimer = null;
+
+  function showUploadToast(message) {
+    if (!uploadToastEl) {
+      uploadToastEl = document.createElement('div');
+      uploadToastEl.className = 'upload-toast';
+      uploadToastEl.setAttribute('role', 'status');
+      document.body.appendChild(uploadToastEl);
+    }
+    uploadToastEl.textContent = message;
+    uploadToastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      uploadToastEl.classList.remove('show');
+    }, 3200);
+  }
+
+  function updateUploadCounterPill() {
+    if (!state.localUploadEnabled) return;
+    if (!uploadPillEl) {
+      uploadPillEl = document.createElement('div');
+      uploadPillEl.className = 'upload-status-pill';
+      document.body.appendChild(uploadPillEl);
+    }
+    let done = 0;
+    const total = state.uploadSlots.size;
+    state.uploadSlots.forEach((info) => {
+      if (info.isUploaded) done++;
+    });
+    uploadPillEl.textContent = `📷 Fotos carregadas: ${done} de ${total}`;
+  }
+
+  function compressImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Não foi possível ler o arquivo selecionado.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Formato de imagem não suportado pelo navegador.'));
+        img.onload = () => {
+          const MAX_SIDE = 1400;
+          let { width, height } = img;
+          if (width > MAX_SIDE || height > MAX_SIDE) {
+            if (width >= height) {
+              height = Math.round((height * MAX_SIDE) / width);
+              width = MAX_SIDE;
+            } else {
+              width = Math.round((width * MAX_SIDE) / height);
+              height = MAX_SIDE;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          let dataUrl = canvas.toDataURL('image/webp', 0.86);
+          let ext = 'webp';
+          if (!dataUrl.startsWith('data:image/webp')) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            ext = 'jpg';
+          }
+          resolve({ dataUrl, ext });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function ensureSharedFileInput() {
+    if (sharedFileInput) return sharedFileInput;
+    sharedFileInput = document.createElement('input');
+    sharedFileInput.type = 'file';
+    sharedFileInput.accept = 'image/*';
+    sharedFileInput.className = 'hidden';
+    document.body.appendChild(sharedFileInput);
+
+    sharedFileInput.addEventListener('change', async () => {
+      const file = sharedFileInput.files && sharedFileInput.files[0];
+      const target = activeUploadTarget;
+      sharedFileInput.value = '';
+      if (!file || !target) return;
+
+      const { slotId, imgEl, btnEl } = target;
+      const prevLabel = btnEl.textContent;
+      btnEl.classList.add('loading');
+      btnEl.textContent = 'Salvando...';
+
+      try {
+        const { dataUrl, ext } = await compressImageToDataUrl(file);
+        const res = await fetch('/api/upload-foto', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slotId, ext, dataBase64: dataUrl })
+        });
+        const result = await res.json();
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || 'Erro ao salvar foto.');
+        }
+
+        imgEl.src = `${result.path}?v=${Date.now()}`;
+        btnEl.classList.add('uploaded');
+        btnEl.textContent = '📷 Trocar foto';
+        state.uploadSlots.set(slotId, { isUploaded: true });
+        updateUploadCounterPill();
+
+        const kb = Math.max(1, Math.round((result.bytes || 0) / 1024));
+        showUploadToast(`Foto salva em ${result.path} (${kb} KB) ✓`);
+      } catch (err) {
+        console.error(err);
+        btnEl.textContent = prevLabel;
+        showUploadToast(err.message || 'Não foi possível salvar a foto.');
+      } finally {
+        btnEl.classList.remove('loading');
+      }
+    });
+
+    return sharedFileInput;
+  }
+
+  function attachUploadButton(containerEl, imgEl, slotId, currentPhotoPath) {
+    if (!state.localUploadEnabled || !containerEl || !imgEl) return;
+
+    const isAlreadyUploaded = Boolean(currentPhotoPath && !currentPhotoPath.endsWith('.svg'));
+    state.uploadSlots.set(slotId, { isUploaded: isAlreadyUploaded });
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `photo-upload-btn${isAlreadyUploaded ? ' uploaded' : ''}`;
+    btn.textContent = isAlreadyUploaded ? '📷 Trocar foto' : '📷 Carregar foto';
+    btn.setAttribute('aria-label', `Carregar foto para ${slotId}`);
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      activeUploadTarget = { slotId, imgEl, btnEl: btn };
+      ensureSharedFileInput().click();
+    });
+
+    containerEl.appendChild(btn);
+  }
+
+  async function detectLocalUploadServer() {
+    try {
+      const res = await fetch('/api/upload-status', { cache: 'no-store' });
+      if (!res.ok) return false;
+      const json = await res.json();
+      return Boolean(json && json.ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      2. RENDERIZAR CAPÍTULOS DA HISTÓRIA (LINHA DO TEMPO)
      ------------------------------------------------------------------------ */
   function renderTimeline(historia) {
@@ -196,7 +361,7 @@
     const container = $('timelineContainer');
     container.innerHTML = '';
 
-    (historia.capitulos || []).forEach((cap) => {
+    (historia.capitulos || []).forEach((cap, index) => {
       const article = document.createElement('article');
       article.className = 'chapter-card reveal';
 
@@ -223,6 +388,9 @@
         const figure = document.createElement('figure');
         figure.className = 'chapter-photo-wrap';
 
+        const frameInner = document.createElement('div');
+        frameInner.className = 'photo-frame-inner';
+
         const img = document.createElement('img');
         img.className = 'chapter-photo';
         img.src = cap.foto;
@@ -230,7 +398,10 @@
         img.loading = 'lazy';
         img.decoding = 'async';
 
-        figure.appendChild(img);
+        frameInner.appendChild(img);
+        const slotId = `cap-${pad2(index + 1)}`;
+        attachUploadButton(frameInner, img, slotId, cap.foto);
+        figure.appendChild(frameInner);
 
         if (cap.legendaFoto) {
           const capEl = document.createElement('figcaption');
@@ -363,6 +534,7 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       imgBox.appendChild(img);
+      attachUploadButton(imgBox, img, `polaroid-${pad2(index + 1)}`, item.foto);
 
       const captionArea = document.createElement('div');
       captionArea.className = 'polaroid-caption-area';
@@ -533,6 +705,7 @@
     if (fotoEl && surpresa.foto) {
       fotoEl.src = surpresa.foto;
       fotoEl.alt = surpresa.legendaFoto || 'Nossa fotografia especial';
+      attachUploadButton(fotoEl.parentElement, fotoEl, 'foto-final', surpresa.foto);
     }
 
     const sealedBox = $('finalSealed');
@@ -611,12 +784,15 @@
     renderPolaroids(data.memorias);
     setupJar(data.potinho);
     setupFinalSurprise(data.surpresaFinal);
+    updateUploadCounterPill();
     setupScrollEffects();
   }
 
   async function init() {
     createIntroPetals();
     setupIntro();
+
+    state.localUploadEnabled = await detectLocalUploadServer();
 
     try {
       const response = await fetch(DATA_URL, { cache: 'no-store' });
