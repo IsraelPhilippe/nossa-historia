@@ -26,7 +26,7 @@
     if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
       return window.location.href.replace(/qrcode\.html.*$/i, '');
     }
-    return 'https://seu-usuario.github.io/nossa-historia/';
+    return 'https://israelphilippe.github.io/nossa-historia/';
   }
 
   function renderQR() {
