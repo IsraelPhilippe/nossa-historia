@@ -17,7 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent
 FOTOS_DIR = BASE_DIR / "assets" / "fotos"
 DATA_FILE = BASE_DIR / "data" / "historia.json"
 
-VALID_SLOT_RE = re.compile(r"^(cap-0[1-8]|polaroid-0[1-6]|foto-final)$")
+VALID_SLOT_RE = re.compile(r"^(cap-(0[1-9]|[1-9][0-9])|polaroid-(0[1-9]|[1-9][0-9])|foto-final)$")
 VALID_EXTS = {"webp", "jpg", "jpeg", "png"}
 
 

@@ -23,66 +23,74 @@
     "capitulos": [
       {
         "numero": "Capítulo I",
-        "data": "O começo de tudo",
-        "titulo": "Como nos conhecemos",
-        "texto": "Naquele dia eu ainda não sabia, mas o meu mundo estava prestes a ganhar um novo sentido. Bastou o nosso primeiro olhar para algo dentro de mim reconhecer que você não seria apenas uma passagem, mas o meu lar.",
-        "foto": "assets/fotos/cap-01.svg",
-        "legendaFoto": "Onde nossos caminhos se cruzaram"
-      },
-      {
-        "numero": "Capítulo II",
         "data": "Um dia inesquecível",
         "titulo": "Nosso primeiro encontro",
         "texto": "As horas passaram depressa demais, a conversa fluiu sem esforço e o seu sorriso fez o frio na barriga virar a certeza mais leve que eu já senti. Saí dali sabendo que queria viver todos os próximos encontros ao seu lado.",
-        "foto": "assets/fotos/cap-02.svg",
+        "foto": "assets/fotos/cap-01.svg",
         "legendaFoto": "O dia em que o tempo correu rápido demais"
       },
       {
-        "numero": "Capítulo III",
+        "numero": "Capítulo II",
         "data": "Instante suspenso no tempo",
         "titulo": "Nosso primeiro beijo",
         "texto": "Como se o resto do mundo tivesse baixado o volume por alguns segundos. Aquele primeiro beijo selou, sem precisar de palavras, tudo o que o meu coração já estava tentando te dizer.",
-        "foto": "assets/fotos/cap-03.svg",
+        "foto": "assets/fotos/cap-02.svg",
         "legendaFoto": "O segundo em que tudo fez sentido"
       },
       {
-        "numero": "Capítulo IV",
+        "numero": "Capítulo III",
         "data": "A escolha mais bonita",
         "titulo": "Nosso namoro",
         "texto": "Entre risadas, descobertas, planos no meio da noite e abraços que curavam qualquer cansaço, fomos aprendendo o quanto a vida fica mais leve, mais bonita e mais inteira quando caminhamos de mãos dadas.",
-        "foto": "assets/fotos/cap-04.svg",
+        "foto": "assets/fotos/cap-03.svg",
         "legendaFoto": "Quando “eu” e “você” viraram “nós”"
+      },
+      {
+        "numero": "Capítulo IV",
+        "data": "O pedido mais especial",
+        "titulo": "Nosso noivado",
+        "texto": "Foi o momento em que o sonho de dividir a vida inteira com você ganhou promessa, aliança e o brilho mais lindo no seu olhar. Ouvir o seu “sim” acelerou o meu coração como nunca antes.",
+        "foto": "assets/fotos/cap-04.svg",
+        "legendaFoto": "A promessa do nosso para sempre"
       },
       {
         "numero": "Capítulo V",
         "data": "O nosso “sim”",
         "titulo": "Nosso casamento",
-        "texto": "Olhar nos seus olhos e prometer construir uma vida inteira ao seu lado foi a decisão mais fácil e mais feliz da minha vida. Ali começou o capítulo mais bonito de todos: ser a sua família.",
+        "texto": "Olhar nos seus olhos e prometer construir uma vida inteira ao seu lado foi a decisão mais fácil e mais feliz da minha vida. Ali começou o capítulo mais bonito de todos: caminharmos juntos para sempre.",
         "foto": "assets/fotos/cap-05.svg",
         "legendaFoto": "Para sempre começou aqui"
       },
       {
         "numero": "Capítulo VI",
-        "data": "Pelo mundo e pela rotina",
-        "titulo": "Nossas aventuras",
-        "texto": "Cada viagem, cada estrada, cada imprevisto que virou história para rir depois. Com você, até o caminho mais simples vira memória que eu quero guardar para o resto da vida.",
+        "data": "Nosso maior tesouro",
+        "titulo": "Nossa família",
+        "texto": "Ver o nosso amor transbordar e ganhar forma na família que construímos juntos é a maior bênção da minha vida. Nosso lar tem o seu carinho, a nossa história e o amor que nos une todos os dias.",
         "foto": "assets/fotos/cap-06.svg",
-        "legendaFoto": "Qualquer destino é perfeito com você"
+        "legendaFoto": "O lar mais bonito que poderíamos construir"
       },
       {
         "numero": "Capítulo VII",
-        "data": "O nosso presente",
-        "titulo": "Nossa vida hoje",
-        "texto": "Amo o café da manhã, as conversas no fim do dia, o jeito como você transforma nossa casa em abrigo e o privilégio silencioso de acordar todos os dias sabendo que tenho você ao meu lado.",
+        "data": "Pelo mundo e pela rotina",
+        "titulo": "Nossas aventuras",
+        "texto": "Cada viagem, cada estrada, cada imprevisto que virou história para rir depois. Com você, até o caminho mais simples vira memória que eu quero guardar para o resto da vida.",
         "foto": "assets/fotos/cap-07.svg",
-        "legendaFoto": "O melhor lugar do mundo é o nosso agora"
+        "legendaFoto": "Qualquer destino é perfeito com você"
       },
       {
         "numero": "Capítulo VIII",
+        "data": "O nosso presente",
+        "titulo": "Nossa vida hoje",
+        "texto": "Amo o café da manhã, as conversas no fim do dia, o jeito como você transforma nossa casa em abrigo e o privilégio silencioso de acordar todos os dias sabendo que tenho você ao meu lado.",
+        "foto": "assets/fotos/cap-08.svg",
+        "legendaFoto": "O melhor lugar do mundo é o nosso agora"
+      },
+      {
+        "numero": "Capítulo IX",
         "data": "Para todos os amanhãs",
         "titulo": "O que ainda quero viver com você",
         "texto": "Quero envelhecer segurando a sua mão, colecionar mil novos carimbos, celebrar cada conquista sua, te ver sorrir nos dias comuns e continuar me apaixonando por você em todas as versões que ainda vamos ser.",
-        "foto": "assets/fotos/cap-08.svg",
+        "foto": "assets/fotos/cap-09.svg",
         "legendaFoto": "As páginas mais bonitas ainda estão sendo escritas"
       }
     ]
