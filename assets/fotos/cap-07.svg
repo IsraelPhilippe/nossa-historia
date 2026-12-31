@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#682135"/>
+      <stop offset="100%" stop-color="#D29B9D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFF6EA" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#2B0B14" stop-opacity="0.42"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#F6E9D7" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="38" y="38" width="724" height="524" fill="none" stroke="#F6E9D7" stroke-opacity="0.18" stroke-width="1"/>
+  <path d="M366 232 L400 202 L434 232" fill="none" stroke="#F4E6D4" stroke-width="2.2"/><path d="M376 226 V264 H424 V226" fill="none" stroke="#F4E6D4" stroke-width="2.2"/><path d="M400 242 C400 237 393 234 389 238 C385 242 387 248 400 256 C413 248 415 242 411 238 C407 234 400 237 400 242 Z" fill="#E2C398"/>
+  <text x="400" y="322" text-anchor="middle" fill="#F5DEC2" font-family="Georgia, serif" font-size="18" letter-spacing="5" opacity="0.9">CAPÍTULO VII</text>
+  <text x="400" y="374" text-anchor="middle" fill="#FFFBF5" font-family="Georgia, serif" font-style="italic" font-size="38">Nossa vida hoje</text>
+  <line x1="320" y1="404" x2="480" y2="404" stroke="#F5DEC2" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="400" y="442" text-anchor="middle" fill="#FBF4EA" font-family="system-ui, sans-serif" font-size="17" opacity="0.78">Sua foto aqui: cap-07.webp</text>
+</svg>

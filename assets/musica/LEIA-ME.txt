@@ -1,0 +1,11 @@
+Coloque aqui o arquivo de música do casal (por exemplo: nossa-musica.mp3).
+
+Depois, no arquivo data/historia.json, confirme o caminho em:
+"musica": {
+  "arquivo": "assets/musica/nossa-musica.mp3",
+  "titulo": "Nome da Música",
+  "artista": "Nome do Artista"
+}
+
+Dica: mantenha o arquivo leve (idealmente até 5 MB em MP3 128kbps) para carregar rápido no celular pelo GitHub Pages.
+Se ainda não tiver adicionado o arquivo MP3, o site continua funcionando perfeitamente sem exibir nenhum erro!
